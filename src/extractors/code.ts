@@ -158,7 +158,7 @@ export default async function extractCode(force: boolean, push: boolean) {
     if(push) await pushJsChanges();
 }
 
-const importRegex = /import\("\.\/([^"]+\.js)"\)/g;
+const importRegex = /import\(`\.\/([^"]+\.js)`\)/g;
 function getUrls(code: string) {
     if(!code.startsWith("const __vite__mapDeps")) return [];
 
