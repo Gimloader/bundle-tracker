@@ -25522,7 +25522,7 @@ var Wp = `ontouchstart` in Bp,
     IS, LS = () => (IS || (IS = Re(async () => {
         let {
             default: e
-        } = await import(`./webfontloader-DkV9x3ah.js`).then(e => n(e.default));
+        } = await import(`./webfontloader-DB-BhB9_.js`).then(e => n(e.default));
         return {
             default: e
         }

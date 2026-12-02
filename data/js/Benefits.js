@@ -28,7 +28,7 @@ import {
     t as l
 } from "./SeasonTicketName.js";
 var u = o(`stickers/circus_ticket.png`),
-    d = `December 9th`;
+    d = `January 20th`;
 t();
 var f = r(),
     p = e => (0, f.jsxs)(m, {
