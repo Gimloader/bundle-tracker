@@ -75,13 +75,13 @@ export async function pushMapChanges() {
 export async function pushJsChanges() {
     const dateStr = getDateStr();
 
-    execSync("git add data/js data/lastRun.json");
+    execSync("git add data/js");
     const stat = getStat();
 
     execSync(`git commit -m "Update javascript data (${dateStr})"`);
     const hash = getHash();
 
-    execSync("git add data/rawjs");
+    execSync("git add data/rawjs data/lastRun.json");
     execSync(`git commit -m "Update raw js (${dateStr})"`);
     execSync("git push");
 
