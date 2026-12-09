@@ -587,12 +587,6 @@ var on = an,
         preload: L
     }),
     R = {
-        realityShow: new I.Howl({
-            src: [J(`reality-show.mp3`)],
-            loop: !0,
-            volume: sn,
-            preload: L
-        }),
         thanos: {
             thanos: new I.Howl({
                 src: [J(`thanos.mp3`)],
@@ -609,6 +603,12 @@ var on = an,
                 preload: L
             })
         },
+        gingerbread: new I.Howl({
+            src: J(`gingerbread.mp3`),
+            loop: !0,
+            volume: sn,
+            preload: L
+        }),
         winner: new I.Howl({
             src: [J(`winner.mp3`)],
             preload: L
@@ -949,7 +949,7 @@ var z = {
             jn() ? P.engine.game.send(z.requestTeamLeaderboard, `final`) : P.engine.game.send(z.requestPlayerLeaderboard, `final`), P.gameValues.currentRoute = O.results
         }, 500)
     },
-    Pn = () => U() ? R.thanos.thanos : W() ? R.halloween : Un() ? R.lava.panther : G() ? R.imposter.mysteriousCase : K() ? R.draw.background : R.realityShow,
+    Pn = () => U() ? R.thanos.thanos : W() ? R.halloween : Un() ? R.lava.panther : G() ? R.imposter.mysteriousCase : K() ? R.draw.background : R.gingerbread,
     Fn = (e, t) => {
         let n = P.gameOptions.music,
             r = Pn();

@@ -45,6 +45,8 @@ var o = e(t()),
                 height: f
             }, e.style || {}),
             children: (0, c.jsxs)(`button`, {
+                type: `button`,
+                disabled: e.disabled,
                 className: `btn-pushable`,
                 "aria-label": e.ariaLabel,
                 onClick: e.usePointerDownEvent ? void 0 : m,
@@ -88,8 +90,12 @@ var o = e(t()),
     border: none;
     background: transparent;
     padding: 0;
-    outline: none;
     transition: filter 250ms;
+  }
+  .btn-pushable:focus-visible .btn-front {
+    outline: 3px solid white;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px #161126;
   }
   .btn-shadow {
     position: absolute;

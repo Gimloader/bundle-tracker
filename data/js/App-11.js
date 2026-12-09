@@ -2831,7 +2831,7 @@ var tn = j.div`
                     }), (0, H.jsx)(`p`, {
                         children: zn(s().accountType)
                     })]
-                }), (0, H.jsxs)(S, {
+                }), s().accountType === r.educator ? (0, H.jsxs)(S, {
                     onClick: () => {
                         a() ? x.confirm({
                             title: `Are you sure you want to switch to an educator account?`,
@@ -2846,7 +2846,7 @@ var tn = j.div`
                         })
                     },
                     children: [`Switch to `, a() ? `educator` : `student`]
-                })]
+                }) : null]
             }), (0, H.jsxs)(Vn, {
                 children: [(0, H.jsx)(`summary`, {
                     children: `View data Gimkit has collected on me`
