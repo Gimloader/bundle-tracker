@@ -1,4 +1,4 @@
-const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["assets/App-84.js", "assets/rolldown-runtime.js", "assets/react-1.js", "assets/jsx-runtime.js", "assets/_index.js", "assets/dist-1.js", "assets/utils.js", "assets/modal-1.js", "assets/assertThisInitialized.js", "assets/Compact.js", "assets/color.js", "assets/ContextIsolator.js", "assets/dist-2.js", "assets/wrapNativeSuper.js", "assets/InfoCircleFilled.js", "assets/compact-item.js", "assets/useLocale.js", "assets/useCSSVarCls.js", "assets/pickAttrs.js", "assets/button-1.js", "assets/PurePanel.js", "assets/Company.js", "assets/Paths.js", "assets/decorate.js", "assets/dist-3.js", "assets/spin.js", "assets/QueryClientProvider.js", "assets/queryClient.js", "assets/infiniteQueryBehavior.js", "assets/index-Tu04tXLf.css", "assets/GetAssetPath.js", "assets/Navigation.js", "assets/useQuery.js", "assets/SeasonTicketName.js", "assets/phaser.js", "assets/FixPhaserBootProcess.js", "assets/lodash.js", "assets/MapSound.js", "assets/howler.js", "assets/playSound.js", "assets/defineProperty.js", "assets/stores-2.js", "assets/MapModeType.js", "assets/MapStyle.js", "assets/FetchScene.js", "assets/isVersion.js", "assets/InPhase.js", "assets/FetchRoom.js"]))) => i.map(i => d[i]);
+const __vite__mapDeps = () => [];
 import {
     o as e
 } from "./rolldown-runtime.js";
@@ -171,7 +171,7 @@ var E = e(s()),
   font-weight: ${g.Bold};
   font-size: 10px;
 `,
-    ve = E.lazy(() => te(() => import(`./App-84.js`), __vite__mapDeps([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]))),
+    ve = E.lazy(() => te(() => import(`./App-84.js`), __vite__mapDeps([]))),
     P = e => {
         let t = pe(e.rarity);
         return (0, D.jsxs)(ye, {

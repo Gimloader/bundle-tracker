@@ -1,4 +1,4 @@
-const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["assets/PreviewComponent.js", "assets/rolldown-runtime.js", "assets/react-1.js", "assets/jsx-runtime.js", "assets/_index.js", "assets/dist-1.js", "assets/utils.js", "assets/modal-1.js", "assets/assertThisInitialized.js", "assets/Compact.js", "assets/color.js", "assets/ContextIsolator.js", "assets/dist-2.js", "assets/wrapNativeSuper.js", "assets/InfoCircleFilled.js", "assets/compact-item.js", "assets/useLocale.js", "assets/useCSSVarCls.js", "assets/pickAttrs.js", "assets/button-1.js", "assets/PurePanel.js", "assets/Company.js", "assets/Paths.js", "assets/decorate.js", "assets/dist-3.js", "assets/spin.js", "assets/QueryClientProvider.js", "assets/queryClient.js", "assets/infiniteQueryBehavior.js", "assets/index-Tu04tXLf.css", "assets/Text.js", "assets/mobxreact.esm.js", "assets/inheritsLoose.js", "assets/clsx.m.js", "assets/Tooltip-2.js", "assets/howler.js", "assets/getCloudinaryUrl.js", "assets/LazyLatexRenderer.js", "assets/typeof.js", "assets/lodash.js", "assets/GimkitLiveQuestion.js", "assets/AnimatePresence.js", "assets/noop.js", "assets/motion.js", "assets/use-force-update.js", "assets/module-1.js", "assets/polished.esm.js", "assets/use-motion-value.js", "assets/sounds.js", "assets/GetAssetPath.js", "assets/MapSound.js"]))) => i.map(i => d[i]);
+const __vite__mapDeps = () => [];
 import {
     o as e,
     t
@@ -3487,7 +3487,7 @@ var gr = hr(`twitter`, {
     };
 Cr = V([K(`kit`), q], Cr);
 var wr = Cr,
-    Tr = J.lazy(() => le(() => import(`./PreviewComponent.js`), __vite__mapDeps([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]))),
+    Tr = J.lazy(() => le(() => import(`./PreviewComponent.js`), __vite__mapDeps([]))),
     Er = class extends J.Component {
         constructor(...e) {
             super(...e), this.getLink = () => {

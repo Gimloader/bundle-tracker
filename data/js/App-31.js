@@ -1,4 +1,4 @@
-const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["assets/BulkAnalytics.js", "assets/rolldown-runtime.js", "assets/utils.js", "assets/dist-1.js", "assets/react-1.js", "assets/modal-1.js", "assets/assertThisInitialized.js", "assets/Compact.js", "assets/color.js", "assets/ContextIsolator.js", "assets/dist-2.js", "assets/wrapNativeSuper.js", "assets/InfoCircleFilled.js", "assets/compact-item.js", "assets/useLocale.js", "assets/useCSSVarCls.js", "assets/pickAttrs.js", "assets/button-1.js", "assets/PurePanel.js", "assets/Company.js", "assets/Paths.js", "assets/decorate.js", "assets/jsx-runtime.js", "assets/progress.js", "assets/tooltip-1.js", "assets/es-1.js", "assets/es-2.js", "assets/_index.js", "assets/dist-3.js", "assets/spin.js", "assets/QueryClientProvider.js", "assets/queryClient.js", "assets/infiniteQueryBehavior.js", "assets/index-Tu04tXLf.css", "assets/CheckOutlined.js", "assets/BarChartOutlined.js", "assets/useQuery.js", "assets/clsx.js", "assets/_baseAssignValue.js", "assets/toNumber.js", "assets/toInteger.js", "assets/tiny-invariant.js"]))) => i.map(i => d[i]);
+const __vite__mapDeps = () => [];
 import {
     o as e,
     r as t
@@ -915,7 +915,7 @@ var I = e(p()),
   font-size: 18px;
   margin-top: -7px;
 `,
-    We = I.lazy(() => pe(() => import(`./BulkAnalytics.js`), __vite__mapDeps([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41]))),
+    We = I.lazy(() => pe(() => import(`./BulkAnalytics.js`), __vite__mapDeps([]))),
     {
         TabPane: Q
     } = S,

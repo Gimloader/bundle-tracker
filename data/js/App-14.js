@@ -1,4 +1,4 @@
-const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["assets/QRCode.js", "assets/qr-code.js", "assets/rolldown-runtime.js", "assets/react-1.js", "assets/assertThisInitialized.js", "assets/Compact.js", "assets/color.js", "assets/compact-item.js", "assets/useLocale.js", "assets/pickAttrs.js", "assets/button-1.js", "assets/spin.js", "assets/jsx-runtime.js"]))) => i.map(i => d[i]);
+const __vite__mapDeps = () => [];
 import {
     o as e
 } from "./rolldown-runtime.js";
@@ -2392,7 +2392,7 @@ var Mr = jr,
         })
     },
     Pr = e(Me()),
-    Fr = H.lazy(() => We(() => import(`./QRCode.js`), __vite__mapDeps([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]))),
+    Fr = H.lazy(() => We(() => import(`./QRCode.js`), __vite__mapDeps([]))),
     Ir = e => (0, J.jsx)(b, {
         open: e.visible,
         onCancel: e.close,

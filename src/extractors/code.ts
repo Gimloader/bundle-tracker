@@ -178,8 +178,14 @@ function getUrls(code: string) {
     return urlSet;
 }
 
+const mapDepsDeclaration = /^const __vite__mapDeps=\([^;]+;/g;
+const mapDepsUsage = /__vite__mapDeps\(\[[^\]]+\]\)/g;
 function format(js: string, urlMap: Record<string, string>, pretty = true) {
-    if(pretty) js = beautify.js(js);
+    if(pretty) {
+        js = js.replace(mapDepsDeclaration, "const __vite__mapDeps=()=>[];")
+        js = js.replace(mapDepsUsage, "__vite__mapDeps([])");
+        js = beautify.js(js);
+    }
 
     // Replace the names in the file with the local names
     for(const url in urlMap) {
