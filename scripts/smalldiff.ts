@@ -23,8 +23,9 @@ if(!oldCommit && !newCommit) {
 await rm("tmp", { recursive: true, force: true });
 await mkdir("tmp", { recursive: true });
 
-const oldPath = await normalizeDir(oldCommit);
-const newPath = await normalizeDir(newCommit);
+const files = execSync(`git diff --name-only ${oldCommit}:data/js/ ${newCommit}:data/js/`).toString().split("\n").filter(f => f);
+const oldPath = await normalizeDir(oldCommit, files);
+const newPath = await normalizeDir(newCommit, files);
 
 try {
     console.log("Generating diff...");
@@ -33,12 +34,11 @@ try {
 
 console.log("Done! Changes written to tmp/changes.diff")
 
-async function normalizeDir(commit: string) {
+async function normalizeDir(commit: string, files: string[]) {
     console.log("Normalizing javascript for commit", commit);
 
-    const path = `tmp/normalized-${commit.slice(0, 5)}`;
+    const path = `tmp/normalized-${commit.slice(0, 7)}`;
     await mkdir(path);
-    const files = execSync(`git show --name-only ${commit}:data/js/`).toString().split('\n').slice(2);
     
     for (let i = 0; i < files.length; i++) {
         const file = files[i];
