@@ -4,9 +4,20 @@ import * as acorn from "acorn";
 import * as walk from "acorn-walk";
 import { generate } from "escodegen";
 
-const [oldCommit, newCommit] = process.argv.slice(2);
-if(!oldCommit || !newCommit) {
-    throw new Error("Usage: node scripts/smalldiff.ts <oldCommit> <newCommit>");
+let [oldCommit, newCommit] = process.argv.slice(2);
+if(oldCommit && !newCommit) {
+    throw new Error("Usage: node scripts/smalldiff.ts (optionally pass two commit hashes to diff between)");
+}
+
+// Find the most recent commit starting with "Update javascript data" and the commit right before that
+if(!oldCommit && !newCommit) {
+    const commits = execSync(`git log --grep="Update javascript data" --pretty=format:"%H"`).toString();
+    const commit = commits.split("\n")[0];
+    const prevCommit = execSync(`git rev-parse "${commit}^"`).toString().trim();
+    
+    oldCommit = prevCommit;
+    newCommit = commit;
+    console.log("No commits specified, diffing between", oldCommit, "and", newCommit);
 }
 
 await rm("tmp", { recursive: true, force: true });
