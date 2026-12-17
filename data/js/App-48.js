@@ -48,39 +48,40 @@ import {
     t as _
 } from "./jsx-runtime.js";
 import {
-    n as te
+    n as v
 } from "./SiteHeaderAlpha.js";
 import {
-    t as v
+    t as y
 } from "./useQuery.js";
 import {
-    t as y
+    t as b
 } from "./useInfiniteQuery.js";
 import {
-    l as b,
-    n as x,
-    s as S,
-    y as C
+    b as x,
+    l as S,
+    n as C,
+    s as w,
+    y as T
 } from "./_index.js";
 import {
-    t as w
+    t as E
 } from "./AccessibleAnchor.js";
 import {
-    t as T
+    t as D
 } from "./FontAwesomeIcon.js";
 import {
-    t as E
+    t as O
 } from "./getCloudinaryUrl.js";
 import {
-    t as D
+    t as k
 } from "./CapitalizeFirstLetter.js";
 import {
-    r as O
+    r as A
 } from "./Language.js";
 import {
-    n as ne
+    n as te
 } from "./EducatorSpecificInfoStage.js";
-var k = {
+var ne = {
     icon: {
         tag: `svg`,
         attrs: {
@@ -98,11 +99,11 @@ var k = {
     theme: `outlined`
 };
 o();
-var A = e(a()),
-    j = A.forwardRef(function(e, t) {
-        return A.createElement(c, s({}, e, {
+var j = e(a()),
+    re = j.forwardRef(function(e, t) {
+        return j.createElement(c, s({}, e, {
             ref: t,
-            icon: k
+            icon: ne
         }))
     }),
     M = _(),
@@ -111,13 +112,13 @@ var A = e(a()),
         return (0, M.jsxs)(M.Fragment, {
             children: [e.title ? (0, M.jsx)(r, {
                 title: e.title
-            }) : null, (0, M.jsxs)(re, {
+            }) : null, (0, M.jsxs)(P, {
                 style: (t = e.styles) == null ? void 0 : t.container,
                 className: (n = e.classNames) == null ? void 0 : n.container,
                 children: [e.noHeader ? null : (0, M.jsx)(g, {
                     includeSpacer: !0,
                     theme: e.headerTheme
-                }), (0, M.jsx)(P, {
+                }), (0, M.jsx)(F, {
                     style: (i = e.styles) == null ? void 0 : i.content,
                     className: (a = e.classNames) == null ? void 0 : a.content,
                     children: e.children
@@ -125,30 +126,30 @@ var A = e(a()),
             })]
         })
     },
-    re = b.div.attrs({
+    P = S.div.attrs({
         className: `flex-column`
     })`
   flex: 1;
 `,
-    P = b.div.attrs({
+    F = S.div.attrs({
         className: `maxWidth flex-column`
     })`
   flex: 1;
 `,
-    F = e(n()),
-    I = e => e.startsWith(`https://images.unsplash.com`) ? e.split(`?`)[0] + `?w=1000` : E(e),
-    L = {
+    I = e(n()),
+    L = e => e.startsWith(`https://images.unsplash.com`) ? e.split(`?`)[0] + `?w=1000` : O(e),
+    R = {
         kit: {
             width: 350,
             height: 350,
             gap: 30
         }
     },
-    R = new Intl.NumberFormat(`en`, {
+    z = new Intl.NumberFormat(`en`, {
         notation: `compact`
     }),
-    z = e => (0, M.jsxs)(G, {
-        children: [(0, M.jsx)(T, {
+    B = e => (0, M.jsxs)(K, {
+        children: [(0, M.jsx)(D, {
             name: `far ${e.icon}`
         }), (0, M.jsx)(`span`, {
             style: {
@@ -157,18 +158,18 @@ var A = e(a()),
             children: e.text
         })]
     }),
-    B = e => {
-        let [n, r, i] = t(!1), a = I(e.image);
-        return (0, M.jsx)(w, {
+    V = e => {
+        let [n, r, i] = t(!1), a = L(e.image);
+        return (0, M.jsx)(E, {
             to: `/view/${e.id}`,
             style: {
                 textDecoration: `none`
             },
-            children: (0, M.jsxs)(V, {
+            children: (0, M.jsxs)(H, {
                 className: `maxWidth lightShadow mediumShadowOnHover`,
                 onMouseEnter: r,
                 onMouseLeave: i,
-                children: [(0, M.jsx)(H, {
+                children: [(0, M.jsx)(U, {
                     $imageUrl: a,
                     $isHovering: n
                 }), (0, M.jsxs)(`div`, {
@@ -178,43 +179,43 @@ var A = e(a()),
                         backdropFilter: `blur(10px)`,
                         padding: 18
                     },
-                    children: [(0, M.jsx)(U, {
+                    children: [(0, M.jsx)(W, {
                         children: e.title
-                    }), (0, M.jsx)(W, {
-                        children: D(e.creatorName)
+                    }), (0, M.jsx)(G, {
+                        children: k(e.creatorName)
                     }), (0, M.jsxs)(h, {
                         direction: `horizontal`,
                         size: 16,
                         style: {
                             marginTop: 10
                         },
-                        children: [(0, M.jsx)(z, {
+                        children: [(0, M.jsx)(B, {
                             icon: `fa-question-circle`,
                             text: `${e.questionCount} questions`
-                        }), e.playCount > 50 ? (0, M.jsx)(z, {
+                        }), e.playCount > 50 ? (0, M.jsx)(B, {
                             icon: `fa-play`,
-                            text: `${R.format(e.playCount)} plays`
-                        }) : null, (0, M.jsx)(z, {
+                            text: `${z.format(e.playCount)} plays`
+                        }) : null, (0, M.jsx)(B, {
                             icon: `fa-calendar`,
-                            text: `${D((0,F.default)(e.createdAt).fromNow())}`
+                            text: `${k((0,I.default)(e.createdAt).fromNow())}`
                         })]
                     })]
                 })]
             })
         })
     },
-    V = b.div.attrs({
+    H = S.div.attrs({
         className: `flex`
     })`
-  height: ${L.kit.height}px;
+  height: ${R.kit.height}px;
   border-radius: 12px;
-  border: 2px solid ${x.Black};
+  border: 2px solid ${C.Black};
   position: relative;
   overflow: hidden;
   align-items: flex-end;
-  background: ${x.BackgroundPurple};
+  background: ${C.BackgroundPurple};
 `,
-    H = b.div.attrs({
+    U = S.div.attrs({
         className: `maxAll`
     })`
   background: url(${e=>e.$imageUrl});
@@ -224,25 +225,25 @@ var A = e(a()),
   transition: transform 0.2s ease-in-out;
   position: absolute;
 `,
-    U = b.div`
+    W = S.div`
   font-size: 18px;
-  font-weight: ${S.Bold};
-  color: ${x.White};
+  font-weight: ${w.Bold};
+  color: ${C.White};
 `,
-    W = b.div`
+    G = S.div`
   font-style: italic;
   color: rgba(255, 255, 255, 0.8);
 `,
-    G = b.div.attrs({
+    K = S.div.attrs({
         className: `flex vc`
     })`
   font-size: 12px;
   color: rgba(255, 255, 255, 0.8);
 `,
-    K = function(e) {
+    q = function(e) {
         return e.relevant = `relevant`, e.recent = `recent`, e
     }({}),
-    q = e => (0, M.jsxs)(h, {
+    ie = e => (0, M.jsxs)(h, {
         direction: `vertical`,
         size: 10,
         children: [(0, M.jsxs)(`div`, {
@@ -272,7 +273,7 @@ var A = e(a()),
                 className: `maxWidth`,
                 value: e.language,
                 onChange: t => e.setLanguage(t ?? void 0),
-                options: O().map(e => ({
+                options: A().map(e => ({
                     value: e.key,
                     label: e.value
                 }))
@@ -288,16 +289,16 @@ var A = e(a()),
                 className: `maxWidth`,
                 value: e.subject,
                 onChange: t => e.setSubject(t ?? void 0),
-                options: ne.map(e => ({
+                options: te.map(e => ({
                     value: e,
                     label: e
                 }))
             })]
         })]
     }),
-    J = b.div`
+    J = S.div`
   font-size: 14px;
-  font-weight: ${S.Bold};
+  font-weight: ${w.Bold};
   margin-bottom: 1px;
 `,
     Y = e => {
@@ -306,10 +307,11 @@ var A = e(a()),
             setQuery: n,
             search: r
         } = e;
-        return (0, M.jsxs)(ie, {
-            children: [(0, M.jsx)(ae, {
+        return (0, M.jsxs)(ae, {
+            children: [(0, M.jsx)(oe, {
                 placeholder: `Search for kits...`,
-                autoFocus: !0,
+                disabled: e.disabled,
+                autoFocus: !e.disabled,
                 value: t,
                 onChange: e => n(e.target.value),
                 onKeyDown: e => {
@@ -320,7 +322,7 @@ var A = e(a()),
                     right: 55
                 },
                 children: (0, M.jsx)(f, {
-                    content: (0, M.jsx)(q, {
+                    content: (0, M.jsx)(ie, {
                         sort: e.sort,
                         setSort: e.setSort,
                         language: e.language,
@@ -328,7 +330,7 @@ var A = e(a()),
                         subject: e.subject,
                         setSubject: e.setSubject
                     }),
-                    trigger: `click`,
+                    trigger: e.disabled ? [] : `click`,
                     placement: `bottom`,
                     styles: {
                         body: {
@@ -336,15 +338,17 @@ var A = e(a()),
                         }
                     },
                     children: (0, M.jsx)(l, {
+                        disabled: e.disabled,
                         shape: `circle`,
                         type: `dashed`,
                         size: `large`,
-                        icon: (0, M.jsx)(j, {}),
+                        icon: (0, M.jsx)(re, {}),
                         onClick: r
                     })
                 })
             }), (0, M.jsx)(X, {
                 children: (0, M.jsx)(l, {
+                    disabled: e.disabled,
                     shape: `circle`,
                     type: `primary`,
                     size: `large`,
@@ -354,50 +358,60 @@ var A = e(a()),
             })]
         })
     },
-    ie = b.div.attrs({
+    ae = S.div.attrs({
         className: `maxWidth`
     })`
   position: relative;
 `,
-    ae = b.input.attrs({
+    oe = S.input.attrs({
         className: `maxWidth`
     })`
-  border: 2px solid ${x.Black};
+  border: 2px solid ${C.Black};
   font-size: 18px;
   padding: 14px 21px;
   border-radius: 50px;
   &::placeholder {
     font-style: italic;
   }
+  &:disabled {
+    background-color: #e5e5e5;
+    border-color: #bfbfbf;
+    cursor: not-allowed;
+    opacity: 1;
+  }
+  &:disabled::placeholder {
+    color: #666;
+    opacity: 1;
+  }
 `,
-    X = b.div.attrs({
+    X = S.div.attrs({
         className: `maxHeight flex-center`
     })`
   position: absolute;
   right: 9px;
   top: 0px;
 `,
-    oe = () => (0, M.jsxs)(M.Fragment, {
-        children: [(0, M.jsx)(se, {
+    se = () => (0, M.jsxs)(M.Fragment, {
+        children: [(0, M.jsx)(ce, {
             children: `Discovery`
-        }), (0, M.jsx)(ce, {
+        }), (0, M.jsx)(Z, {
             children: `Search from our library of over 30,000,000 kits!`
         })]
     }),
-    se = b.div`
+    ce = S.div`
   font-size: 56px;
-  color: ${x.Black};
-  font-weight: ${S.UltraBold};
+  color: ${C.Black};
+  font-weight: ${w.UltraBold};
   margin-bottom: 1px;
 `,
-    ce = b.div`
+    Z = S.div`
   font-size: 18px;
   font-style: italic;
   color: rgba(0, 0, 0, 0.9);
   margin-top: -10px;
   margin-bottom: 20px;
 `,
-    le = e => y({
+    le = e => b({
         queryKey: [`search`, e.query, e.sort, e.language, e.subject],
         enabled: !!e.query,
         refetchOnMount: !1,
@@ -439,7 +453,7 @@ var A = e(a()),
                 },
                 children: [(0, M.jsx)(`div`, {
                     style: {
-                        fontWeight: S.Bold
+                        fontWeight: w.Bold
                     },
                     children: e.error ? `There was an error searching for kits` : `We couldn't find any results.`
                 }), (0, M.jsx)(`div`, {
@@ -447,7 +461,7 @@ var A = e(a()),
                         marginTop: 5
                     },
                     children: e.error ? `Please try again later. If the issue persists, contact support.` : (0, M.jsxs)(M.Fragment, {
-                        children: [`Try another search or maybe`, ` `, (0, M.jsx)(w, {
+                        children: [`Try another search or maybe`, ` `, (0, M.jsx)(E, {
                             to: `/create`,
                             children: `make your own kit!`
                         })]
@@ -456,7 +470,7 @@ var A = e(a()),
             })]
         })
     }),
-    Z = e => v({
+    de = e => y({
         queryKey: [`gallery`],
         enabled: !e,
         queryFn: async () => await i({
@@ -464,51 +478,52 @@ var A = e(a()),
         })
     }),
     Q = new Map,
-    de = (e, t) => {
+    fe = (e, t) => {
         Q.set(e, t)
     },
-    fe = e => {
+    pe = e => {
         let t = Q.get(e);
         t && window.scrollTo(0, t)
     },
-    pe = () => {
-        let [e, t] = A.useState(``), [n, r] = ee(), i = n.get(`q`) ?? ``, a = n.get(`sort`) ?? K.relevant, o = n.get(`lang`) ?? void 0, s = n.get(`subject`) ?? void 0, {
-            data: c,
-            error: u,
-            isLoading: d,
-            hasNextPage: f,
-            fetchNextPage: p,
-            isFetchingNextPage: h
+    me = !0,
+    he = () => {
+        let [e, t] = j.useState(``), [n, r] = ee(), i = n.get(`sort`) ?? q.relevant, a = n.get(`lang`) ?? void 0, o = n.get(`subject`) ?? void 0, {
+            data: s,
+            error: c,
+            isLoading: u,
+            hasNextPage: d,
+            fetchNextPage: f,
+            isFetchingNextPage: p
         } = le({
-            query: i,
-            sort: a,
-            language: o,
-            subject: s
+            query: ``,
+            sort: i,
+            language: a,
+            subject: o
         }), {
-            data: g,
-            error: _,
-            isLoading: v
-        } = Z(i), y = A.useMemo(() => i ? d : v, [d, v, i]), b = A.useMemo(() => i ? u : _, [u, _, i]), S = A.useMemo(() => i ? ((c == null ? void 0 : c.pages.flat()) ?? []).map(e => e.data).flat() : g ?? [], [i, c, g]), w = (e, t) => {
+            data: h,
+            error: g,
+            isLoading: _
+        } = de(``), y = j.useMemo(() => _, [u, _, ``]), b = j.useMemo(() => g, [c, g, ``]), S = j.useMemo(() => h ?? [], [``, s, h]), w = (e, t) => {
             r(n => {
                 let r = Object.fromEntries(n);
                 return t === void 0 ? delete r[e] : r[e] = t, r
             })
-        }, T = A.useCallback(() => {
-            e !== i && w(`q`, e || void 0)
-        }, [e, i, r]), E = A.useMemo(() => `${i}|${a}|${o}|${s}`, [i, a, o, s]);
-        return A.useLayoutEffect(() => {
-            fe(E)
-        }, [E]), A.useLayoutEffect(() => () => {
-            de(E, window.scrollY)
-        }, [E]), (0, M.jsxs)(N, {
-            title: i ? `Kits about "${i}"` : `Discovery`,
-            headerTheme: te.light,
+        }, E = j.useCallback(() => {
+            e !== `` && w(`q`, e || void 0)
+        }, [e, ``, r]), D = j.useMemo(() => `|${i}|${a}|${o}`, [``, i, a, o]);
+        return j.useLayoutEffect(() => {
+            pe(D)
+        }, [D]), j.useLayoutEffect(() => () => {
+            fe(D, window.scrollY)
+        }, [D]), (0, M.jsxs)(N, {
+            title: `Discovery`,
+            headerTheme: v.light,
             classNames: {
                 container: `flex-center`
             },
             styles: {
                 container: {
-                    background: x.Snow
+                    background: C.Snow
                 },
                 content: {
                     padding: `40px 0px`,
@@ -516,17 +531,25 @@ var A = e(a()),
                     maxWidth: 1350
                 }
             },
-            children: [(0, M.jsx)(oe, {}), (0, M.jsx)(Y, {
+            children: [(0, M.jsx)(se, {}), (0, M.jsx)(x, {
+                banner: !0,
+                type: `warning`,
+                message: `Kit search is temporarily unavailable. It will be back soon!`,
+                style: {
+                    marginBottom: 16
+                }
+            }), (0, M.jsx)(Y, {
+                disabled: me,
                 query: e,
                 setQuery: t,
-                search: T,
-                sort: a,
-                language: o,
-                subject: s,
+                search: E,
+                sort: i,
+                language: a,
+                subject: o,
                 setSort: e => w(`sort`, e),
                 setLanguage: e => w(`lang`, e),
                 setSubject: e => w(`subject`, e)
-            }), (0, M.jsx)(C, {
+            }), (0, M.jsx)(T, {
                 style: {
                     margin: `30px 0px`
                 }
@@ -542,7 +565,7 @@ var A = e(a()),
                 error: !!b
             }) : (0, M.jsxs)(M.Fragment, {
                 children: [(0, M.jsx)($, {
-                    children: S.map(e => (0, M.jsx)(B, {
+                    children: S.map(e => (0, M.jsx)(V, {
                         id: e._id,
                         title: e.title,
                         image: e.gif,
@@ -551,34 +574,34 @@ var A = e(a()),
                         creatorName: e.creator,
                         createdAt: e.dateCreated
                     }, e._id))
-                }), f ? (0, M.jsx)(`div`, {
+                }), d ? (0, M.jsx)(`div`, {
                     className: `maxWidth flex-center`,
                     style: {
-                        marginTop: L.kit.gap
+                        marginTop: R.kit.gap
                     },
                     children: (0, M.jsx)(l, {
                         type: `primary`,
                         size: `large`,
-                        onClick: () => p(),
-                        loading: h,
+                        onClick: () => f(),
+                        loading: p,
                         children: `Load more`
                     })
                 }) : null]
             })]
         })
     },
-    $ = b.div.attrs({
+    $ = S.div.attrs({
         className: `maxWidth`
     })`
   display: grid;
-  grid-gap: ${L.kit.gap}px;
+  grid-gap: ${R.kit.gap}px;
   grid-template-rows: auto;
   grid-template-columns: repeat(
     auto-fill,
-    minmax(min(${L.kit.width}px, 100%), 1fr)
+    minmax(min(${R.kit.width}px, 100%), 1fr)
   );
 `;
 export {
-    $ as Items, pe as
-    default, N as n, B as t
+    $ as Items, he as
+    default, N as n, V as t
 };
