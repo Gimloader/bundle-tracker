@@ -5,7 +5,8 @@
   "scripts": {
     "getCode": "node src/index.ts code",
     "getData": "node src/index.ts gamedata",
-    "getMaps": "node src/index.ts maps"
+    "getMaps": "node src/index.ts maps",
+    "smalldiff": "node scripts/smalldiff.ts"
   },
   "private": true,
   "devDependencies": {
