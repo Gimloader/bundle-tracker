@@ -5,9 +5,6 @@ import * as walk from "acorn-walk";
 import { generate } from "escodegen";
 
 let [oldCommit, newCommit] = process.argv.slice(2);
-if(oldCommit && !newCommit) {
-    throw new Error("Usage: node scripts/smalldiff.ts (optionally pass two commit hashes to diff between)");
-}
 
 // Find the most recent commit starting with "Update javascript data" and the commit right before that
 if(!oldCommit && !newCommit) {
@@ -18,6 +15,12 @@ if(!oldCommit && !newCommit) {
     oldCommit = prevCommit;
     newCommit = commit;
     console.log("No commits specified, diffing between", oldCommit, "and", newCommit);
+} else if(!newCommit) {
+    const prevCommit = execSync(`git rev-parse "${oldCommit}^"`).toString().trim();
+    
+    newCommit = oldCommit;
+    oldCommit = prevCommit;
+    console.log("Only one commit specified, diffing between", oldCommit, "and", newCommit);
 }
 
 await rm("tmp", { recursive: true, force: true });
