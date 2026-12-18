@@ -60,7 +60,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Get all diffs
-        run: gh release download diffs -D tmp --clobber
+        run: gh release download diffs -D tmp --clobber -R ${{ github.repository }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build site
         uses: withastro/action@v6
