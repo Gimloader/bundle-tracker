@@ -1,0 +1,52 @@
+---
+import "highlight.js/styles/github-dark.min.css";
+import "diff2html/bundles/css/diff2html.min.css";
+import Layout from "../../layouts/Layout.astro";
+import { readdir, readFile } from "node:fs/promises";
+import { html } from "diff2html";
+import { ColorSchemeType } from "diff2html/lib/types";
+import { join } from "node:path";
+
+export async function getStaticPaths() {
+    const contents = await readdir("../tmp");
+    const diffs = contents.filter((file) => file.endsWith(".diff"));
+
+    return diffs.map((diff) => ({
+        params: {
+            diff: diff.replace(".diff", "")
+        }
+    }));
+}
+
+const { diff } = Astro.params;
+const text = await readFile(join("../tmp", `${diff}.diff`), "utf-8");
+
+const diffHtml = html(text, {
+    colorScheme: ColorSchemeType.DARK,
+    drawFileList: false
+});
+---
+
+<Layout title={"Gimkit Diff " + diff}>
+    <div id="diff" set:html={diffHtml}></div>
+</Layout>
+
+<script>
+    import { Diff2HtmlUI } from "diff2html/lib/ui/js/diff2html-ui";
+
+    const diffElement = document.getElementById("diff");
+    if(!diffElement) throw new Error("Diff element not found");
+
+    const ui = new Diff2HtmlUI(diffElement, undefined, {
+        highlight: true,
+        highlightMultiline: true
+    });
+
+    ui.highlightCode();
+</script>
+
+<style>
+    #diff {
+        padding: 8px;
+    }
+</style>

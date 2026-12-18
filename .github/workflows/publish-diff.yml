@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Generate and Publish Diff
 
 on:
   push:
@@ -6,12 +6,30 @@ on:
       - main
     paths:
       - data/js/**/*
+      - site/**/*
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+
+      - name: Check for data/js changes
+        id: data_js_changes
+        run: |
+          git diff --quiet HEAD~2 HEAD -- data/js/
+          status=$?
+          if [ "$status" -ne 1 ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -22,14 +40,37 @@ jobs:
         run: npm ci
 
       - name: Generate diff
+        if: steps.data_js_changes.outputs.changed == 'true'
         run: npm run smalldiff
 
       - name: Determine name for diff
         id: diff_name
+        if: steps.data_js_changes.outputs.changed == 'true'
         run: echo "diff_name=$(date +%F)-$(git rev-parse --short HEAD^).diff" >> "$GITHUB_OUTPUT"
 
       - name: Rename diff
+        if: steps.data_js_changes.outputs.changed == 'true'
         run: mv tmp/changes.diff ${{ steps.diff_name.outputs.diff_name }}
 
       - name: Add asset to release
+        if: steps.data_js_changes.outputs.changed == 'true'
         run: gh release upload diffs ${{ steps.diff_name.outputs.diff_name }}
+
+      - name: Get all diffs
+        run: gh release download diffs -D tmp --clobber
+
+      - name: Build site
+        uses: withastro/action@v6
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

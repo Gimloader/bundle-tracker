@@ -2,6 +2,9 @@
   "name": "gimkit-source-tracker",
   "module": "index.ts",
   "type": "module",
+  "workspaces": [
+    "site"
+  ],
   "scripts": {
     "getCode": "node src/index.ts code",
     "getData": "node src/index.ts gamedata",
