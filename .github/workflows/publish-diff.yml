@@ -8,6 +8,7 @@ on:
       - data/js/**/*
       - site/**/*
       - .github/workflows/publish-diff.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
