@@ -7,17 +7,63 @@ const contents = await readdir("../tmp");
 const diffs = contents.filter((file) => file.endsWith(".diff"))
     .sort((a, b) => b.localeCompare(a))
     .map((file) => file.replace(".diff", ""));
+
+function diffToTimestamp(diff: string) {
+    const [year, month, day, hour, minute] = diff.split("-");
+    const date = new Date(
+        parseInt(year),
+        parseInt(month) - 1,
+        parseInt(day),
+        parseInt(hour),
+        parseInt(minute)
+    );
+
+    return date.getTime();
+}
+
+function formatDiffName(diff: string) {
+    const [year, month, day, hour, minute, hash] = diff.split("-");
+    return `${year}/${month}/${day} ${hour}:${minute} (${hash})`;
+}
 ---
 
 <Layout title="Gimkit Bundle Tracker">
-    <div class="w-full flex flex-col items-center gap-4 mt-20">
+    <div class="w-full grid gap-4 mt-20 items-center justify-center" style="grid-template-columns: auto auto;">
         {diffs.map((diff) => (
-            <a
-                class="bg-gray-200 text-black font-bold p-4 rounded-md"
-                href={`/bundle-tracker/diffs/${diff}`}
-            >
-                {diff.replace(".diff", "")}
-            </a>
+            <>
+                <a
+                    class="bg-gray-200 text-black font-bold p-4 rounded-md"
+                    href={`/bundle-tracker/diffs/${diff}`}
+                >
+                    {formatDiffName(diff)}
+                </a>
+                <div class="relative-timestamp" data-timestamp={diffToTimestamp(diff)}></div>
+            </>
         ))}
     </div>
 </Layout>
+
+<script>
+    const timestamps = document.querySelectorAll<HTMLElement>(".relative-timestamp");
+
+    for(const timestamp of timestamps) {
+        if(!timestamp.dataset.timestamp) continue;
+
+        const msAgo = Date.now() - parseInt(timestamp.dataset.timestamp);
+        timestamp.innerText = formatRelativeTime(msAgo);
+    }
+
+    function formatRelativeTime(msAgo: number) {
+        const secondsAgo = Math.floor(msAgo / 1000);
+        if(secondsAgo < 60) return `${secondsAgo} ${secondsAgo === 1 ? "second" : "seconds"} ago`;
+
+        const minutesAgo = Math.floor(secondsAgo / 60);
+        if(minutesAgo < 60) return `${minutesAgo} ${minutesAgo === 1 ? "minute" : "minutes"} ago`;
+
+        const hoursAgo = Math.floor(minutesAgo / 60);
+        if(hoursAgo < 24) return `${hoursAgo} ${hoursAgo === 1 ? "hour" : "hours"} ago`;
+
+        const daysAgo = Math.floor(hoursAgo / 24);
+        return `${daysAgo} ${daysAgo === 1 ? "day" : "days"} ago`;
+    }
+</script>

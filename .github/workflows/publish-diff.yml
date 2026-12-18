@@ -48,7 +48,7 @@ jobs:
       - name: Determine name for diff
         id: diff_name
         if: steps.data_js_changes.outputs.changed == 'true'
-        run: echo "diff_name=$(date +%F)-$(git rev-parse --short HEAD^).diff" >> "$GITHUB_OUTPUT"
+        run: echo "diff_name=$(date +"%F-%H-%M")-$(git rev-parse --short HEAD^).diff" >> "$GITHUB_OUTPUT"
 
       - name: Rename diff
         if: steps.data_js_changes.outputs.changed == 'true'
