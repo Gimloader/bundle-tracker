@@ -68,6 +68,7 @@ jobs:
         uses: withastro/action@v6
         with:
           path: site
+          package-manager: npm
 
   deploy:
     needs: build
