@@ -10,20 +10,22 @@ const diffs = contents.filter((file) => file.endsWith(".diff"))
 
 function diffToTimestamp(diff: string) {
     const [year, month, day, hour, minute] = diff.split("-");
-    const date = new Date(
+    return Date.UTC(
         parseInt(year),
         parseInt(month) - 1,
         parseInt(day),
         parseInt(hour),
         parseInt(minute)
     );
-
-    return date.getTime();
 }
 
 function formatDiffName(diff: string) {
-    const [year, month, day, hour, minute, hash] = diff.split("-");
-    return `${year}/${month}/${day} ${hour}:${minute} (${hash})`;
+    const timestamp = diffToTimestamp(diff);
+    const date = new Date(timestamp);
+    const hash = diff.split("-")[5];
+
+    const time = date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    return `${date.toLocaleDateString()} ${time} (${hash})`;
 }
 ---
 
