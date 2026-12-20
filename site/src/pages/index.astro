@@ -18,15 +18,6 @@ function diffToTimestamp(diff: string) {
         parseInt(minute)
     );
 }
-
-function formatDiffName(diff: string) {
-    const timestamp = diffToTimestamp(diff);
-    const date = new Date(timestamp);
-    const hash = diff.split("-")[5];
-
-    const time = date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    return `${date.toLocaleDateString()} ${time} (${hash})`;
-}
 ---
 
 <Layout title="Gimkit Bundle Tracker">
@@ -34,10 +25,11 @@ function formatDiffName(diff: string) {
         {diffs.map((diff) => (
             <>
                 <a
-                    class="bg-gray-200 text-black font-bold p-4 rounded-md"
+                    class="bg-gray-200 text-black font-bold p-4 rounded-md diff"
                     href={`/bundle-tracker/diffs/${diff}`}
-                >
-                    {formatDiffName(diff)}
+                    data-timestamp={diffToTimestamp(diff)}
+                    data-hash={diff.split("-")[5]}
+                >   
                 </a>
                 <div class="relative-timestamp" data-timestamp={diffToTimestamp(diff)}></div>
             </>
@@ -46,13 +38,21 @@ function formatDiffName(diff: string) {
 </Layout>
 
 <script>
-    const timestamps = document.querySelectorAll<HTMLElement>(".relative-timestamp");
+    const relativeTimestamps = document.querySelectorAll<HTMLElement>(".relative-timestamp");
+    const diffs = document.querySelectorAll<HTMLElement>(".diff");
 
-    for(const timestamp of timestamps) {
+    for(const timestamp of relativeTimestamps) {
         if(!timestamp.dataset.timestamp) continue;
 
         const msAgo = Date.now() - parseInt(timestamp.dataset.timestamp);
         timestamp.innerText = formatRelativeTime(msAgo);
+    }
+
+    for(const diff of diffs) {
+        if(!diff.dataset.timestamp || !diff.dataset.hash) continue;
+
+        const text = formatTime(parseInt(diff.dataset.timestamp), diff.dataset.hash);
+        diff.innerText = text;
     }
 
     function formatRelativeTime(msAgo: number) {
@@ -67,5 +67,12 @@ function formatDiffName(diff: string) {
 
         const daysAgo = Math.floor(hoursAgo / 24);
         return `${daysAgo} ${daysAgo === 1 ? "day" : "days"} ago`;
+    }
+
+    function formatTime(timestamp: number, hash: string) {
+        const date = new Date(timestamp);
+
+        const time = date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        return `${date.toLocaleDateString()} ${time} (${hash})`;
     }
 </script>
